@@ -1,0 +1,147 @@
+{
+  "books": [
+    {
+      "book_title": "Pride and Prejudice",
+      "book_author": "Jane Austen",
+      "book_genre": "Classic",
+      "book_year": 1813,
+      "book_is_available": true,
+      "id": 4
+    },
+    {
+      "id": 5,
+      "book_title": "The Name of the Wind",
+      "book_author": "Patrick Rothfuss",
+      "book_genre": "Fantasy",
+      "book_year": 2007,
+      "book_is_available": true
+    },
+    {
+      "id": 6,
+      "book_title": "Foundation",
+      "book_author": "Isaac Asimov",
+      "book_genre": "Science Fiction",
+      "book_year": 1951,
+      "book_is_available": false
+    },
+    {
+      "id": 7,
+      "book_title": "To Kill a Mockingbird",
+      "book_author": "Harper Lee",
+      "book_genre": "Classic",
+      "book_year": 1960,
+      "book_is_available": true
+    },
+    {
+      "id": 8,
+      "book_title": "Brave New World",
+      "book_author": "Aldous Huxley",
+      "book_genre": "Dystopian",
+      "book_year": 1932,
+      "book_is_available": true
+    },
+    {
+      "id": 9,
+      "book_title": "The Catcher in the Rye",
+      "book_author": "J.D. Salinger",
+      "book_genre": "Classic",
+      "book_year": 1951,
+      "book_is_available": false
+    },
+    {
+      "id": 10,
+      "book_title": "The Lord of the Rings",
+      "book_author": "J.R.R. Tolkien",
+      "book_genre": "Fantasy",
+      "book_year": 1954,
+      "book_is_available": true
+    },
+    {
+      "id": 11,
+      "book_title": "Fahrenheit 451",
+      "book_author": "Ray Bradbury",
+      "book_genre": "Dystopian",
+      "book_year": 1953,
+      "book_is_available": true
+    },
+    {
+      "id": 12,
+      "book_title": "The Martian",
+      "book_author": "Andy Weir",
+      "book_genre": "Science Fiction",
+      "book_year": 2011,
+      "book_is_available": false
+    },
+    {
+      "id": 13,
+      "book_title": "Mistborn",
+      "book_author": "Brandon Sanderson",
+      "book_genre": "Fantasy",
+      "book_year": 2006,
+      "book_is_available": true
+    },
+    {
+      "id": 14,
+      "book_title": "The Hitchhiker's Guide to the Galaxy",
+      "book_author": "Douglas Adams",
+      "book_genre": "Science Fiction",
+      "book_year": 1979,
+      "book_is_available": true
+    },
+    {
+      "id": 15,
+      "book_title": "Jane Eyre",
+      "book_author": "Charlotte Brontë",
+      "book_genre": "Classic",
+      "book_year": 1847,
+      "book_is_available": true
+    },
+    {
+      "id": 16,
+      "book_title": "The Way of Kings",
+      "book_author": "Brandon Sanderson",
+      "book_genre": "Fantasy",
+      "book_year": 2010,
+      "book_is_available": false
+    },
+    {
+      "id": 17,
+      "book_title": "Black in Blues",
+      "book_author": "Imani Perry",
+      "book_genre": "Biography",
+      "book_year": 2025,
+      "book_is_available": true
+    },
+    {
+      "id": 18,
+      "book_title": "Post Office",
+      "book_author": "Charles Bukowski",
+      "book_genre": "Biography",
+      "book_year": 1971,
+      "book_is_available": true
+    },
+    {
+      "id": 19,
+      "book_title": "Pride and Prejudice",
+      "book_author": "Jane Austen",
+      "book_genre": "Classic",
+      "book_year": 1813,
+      "book_is_available": true
+    },
+    {
+      "id": 20,
+      "book_title": "The Name of the Wind",
+      "book_author": "Patrick Rothfuss",
+      "book_genre": "Fantasy",
+      "book_year": 2007,
+      "book_is_available": true
+    }
+  ],
+  "users": [
+    {
+      "username": "patrick123",
+      "password": "$2b$10$8GCPC7HMaA..qkA6dT2aheJMzReYwwqkpe3PxY5x/SAAl.Zv0B..C",
+      "id": 1
+    }
+  ]
+}
