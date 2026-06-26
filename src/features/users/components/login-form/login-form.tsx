@@ -12,14 +12,13 @@ interface LoginFormValue {
 }
 
 export const LoginForm: React.FC = () => {
-
   const initialLoginForm: LoginFormValue = {
     username: "",
     password: "",
     rememberMe: false,
   };
 
-  const [formValue, setFormValue] =  useState<LoginFormValue>(initialLoginForm);
+  const [formValue, setFormValue] = useState<LoginFormValue>(initialLoginForm);
 
   const [error, setError] = useState<string | null>(null);
 
@@ -49,17 +48,16 @@ export const LoginForm: React.FC = () => {
       return;
     }
 
-        try {
-        await login(validatedData.data, formValue.rememberMe);
-        navigate("/books");
-        } catch (error) {
-        setError("Invalid username or password");
-        }
-    };
+    try {
+      await login(validatedData.data, formValue.rememberMe);
+      navigate("/books");
+    } catch (error) {
+      setError("Invalid username or password");
+    }
+  };
 
   return (
     <section className="login-form">
-
       {error && <p>{error}</p>}
 
       <form onSubmit={handleOnSubmit}>

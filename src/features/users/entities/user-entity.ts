@@ -1,9 +1,5 @@
-
-export interface UserSession  {
-
-    id: number;
-    username: string;
-    token: string;
-
-} 
-
+export interface UserSession {
+  id: number;
+  username: string;
+  token: string;
+}

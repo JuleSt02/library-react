@@ -1,176 +1,154 @@
 import { FC, useState } from "react";
 import { bookCreateSchema } from "../../schemas/book-schema.ts";
-import {createNewBook, updateBook} from "../../repositories/book-repository.ts";
+import {
+  createNewBook,
+  updateBook,
+} from "../../repositories/book-repository.ts";
 import * as z from "zod";
 import type { Book } from "../../entities/book-entity.ts";
 import { useNavigate } from "react-router";
 
-interface BookFormValue  {
+interface BookFormValue {
   title: string;
   author: string;
   genre: string;
   year: string | number;
   isAvailable: boolean;
-};
-
-interface BookFormProps{
-    initialBook?: Book;
-    mode: "create" | "edit",
 }
 
-export const BookForm: FC<BookFormProps> = ({initialBook,mode}) => {
+interface BookFormProps {
+  initialBook?: Book;
+  mode: "create" | "edit";
+}
 
-    const navigate = useNavigate();
+export const BookForm: FC<BookFormProps> = ({ initialBook, mode }) => {
+  const navigate = useNavigate();
 
-    const intialBookForm: BookFormValue =  initialBook ?{
-
-        title:initialBook.title,
+  const intialBookForm: BookFormValue = initialBook
+    ? {
+        title: initialBook.title,
         author: initialBook.author,
-        genre:initialBook.genre,
-        year:initialBook.year,
-        isAvailable: initialBook.isAvailable
-    }
-    :{
-        title: '',
-        author: '',
-        genre: '',
-        year: '',
-        isAvailable: true
-    }
+        genre: initialBook.genre,
+        year: initialBook.year,
+        isAvailable: initialBook.isAvailable,
+      }
+    : {
+        title: "",
+        author: "",
+        genre: "",
+        year: "",
+        isAvailable: true,
+      };
 
-    const [formValue, setFormValue] = useState<BookFormValue>(intialBookForm);
-    const [error, setError] = useState<string | null>(null);
+  const [formValue, setFormValue] = useState<BookFormValue>(intialBookForm);
+  const [error, setError] = useState<string | null>(null);
 
+  const handleOnSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
 
-    const handleOnSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
-        e.preventDefault();
+    //transform to number
 
-       //transform to number
-        
-       const dataToValidate = {
-        ...formValue,
-        year: Number(formValue.year),
-           }
+    const dataToValidate = {
+      ...formValue,
+      year: Number(formValue.year),
+    };
 
-        //Validate with Zod
-        const validatedData = bookCreateSchema.safeParse(dataToValidate);
+    //Validate with Zod
+    const validatedData = bookCreateSchema.safeParse(dataToValidate);
 
-        if (!validatedData.success) {
-            setError('Book can´t be added')
-            return;
-
-        }
-
-        //Api Call with validate data & renavigate
-
-        if (mode ==="create"){
-            await createNewBook(validatedData.data);
-            navigate('/books');
-
-        }
-        if (mode ==="edit" && initialBook) {
-            await updateBook(initialBook.id, validatedData.data)
-            navigate('/books');
-        }
-
-
+    if (!validatedData.success) {
+      setError("Book can´t be added");
+      return;
     }
 
-    const handleOnChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    //Api Call with validate data & renavigate
 
-        const {name, value, type, checked} = event.target
+    if (mode === "create") {
+      await createNewBook(validatedData.data);
+      navigate("/books");
+    }
+    if (mode === "edit" && initialBook) {
+      await updateBook(initialBook.id, validatedData.data);
+      navigate("/books");
+    }
+  };
 
-        let newValue: string | number | boolean = value;
+  const handleOnChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value, type, checked } = event.target;
 
-        if (type === "checkbox") {
+    let newValue: string | number | boolean = value;
 
-            newValue  = checked;
-        }
-
-         setFormValue({
-            ...formValue,
-            [name]: newValue
-        });
+    if (type === "checkbox") {
+      newValue = checked;
     }
 
-    
-    //IF ERROR OCCURS:
-    
-    if(error) {
-        return <p>{error}</p>
-    }
+    setFormValue({
+      ...formValue,
+      [name]: newValue,
+    });
+  };
 
-    //ELSE 
+  //IF ERROR OCCURS:
 
-    return (
+  if (error) {
+    return <p>{error}</p>;
+  }
 
-        <section className="product-form">
-            <form onSubmit = {handleOnSubmit}>
-                <label>
-                    Title:
-                    <input
-                        type="text"
-                        name="title"
-                        value={formValue.title}
-                        onChange={handleOnChange}
-                    >
+  //ELSE
 
-                    </input>
-                </label>
+  return (
+    <section className="product-form">
+      <form onSubmit={handleOnSubmit}>
+        <label>
+          Title:
+          <input
+            type="text"
+            name="title"
+            value={formValue.title}
+            onChange={handleOnChange}
+          ></input>
+        </label>
 
+        <label>
+          Author:
+          <input
+            type="text"
+            name="author"
+            value={formValue.author}
+            onChange={handleOnChange}
+          ></input>
+        </label>
 
-                <label>
-                    Author:
-                    <input
-                        type="text"
-                        name="author"
-                        value={formValue.author}
-                        onChange={handleOnChange}
-                    >
+        <label>
+          Genre:
+          <input
+            type="text"
+            name="genre"
+            value={formValue.genre}
+            onChange={handleOnChange}
+          ></input>
+        </label>
 
-                    </input>
-                </label>
-
-                <label>
-                    Genre:
-                    <input
-                        type="text"
-                        name="genre"
-                        value={formValue.genre}
-                        onChange={handleOnChange}
-                    >
-
-                    </input>
-                </label>
-
-                <label>
-                    Year:
-                    <input
-                        type="text"
-                        name="year"
-                        value={formValue.year}
-                        onChange={handleOnChange}
-                    >
-
-                    </input>
-
-                    <label>
-                        Available:
-                        <input
-                            type="checkbox"
-                            name="isAvailable"
-                            checked={formValue.isAvailable}
-                            onChange={handleOnChange}
-                        >
-
-                        </input>
-                    </label>
-
-                </label>
-                <button type="submit"
-                >Post book </button>
-            </form>
-        </section>
-    )
-
+        <label>
+          Year:
+          <input
+            type="text"
+            name="year"
+            value={formValue.year}
+            onChange={handleOnChange}
+          ></input>
+          <label>
+            Available:
+            <input
+              type="checkbox"
+              name="isAvailable"
+              checked={formValue.isAvailable}
+              onChange={handleOnChange}
+            ></input>
+          </label>
+        </label>
+        <button type="submit">Post book </button>
+      </form>
+    </section>
+  );
 };

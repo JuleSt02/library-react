@@ -18,4 +18,3 @@ export const bookDTOSchema = z.object({
   year: z.number(),
   book_is_available: z.boolean(),
 });
-

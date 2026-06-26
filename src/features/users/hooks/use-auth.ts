@@ -2,7 +2,10 @@ import { loginUser } from "../repository/user-repository.ts";
 import type { LoginDTO } from "../dtos/login-dto.ts";
 
 export const useAuth = () => {
-  const login = async ( loginData: LoginDTO,rememberMe: boolean): Promise<void> => {
+  const login = async (
+    loginData: LoginDTO,
+    rememberMe: boolean,
+  ): Promise<void> => {
     const userSession = await loginUser(loginData);
 
     if (rememberMe) {
@@ -12,14 +15,20 @@ export const useAuth = () => {
     }
   };
 
-const isAuthenticated = (): boolean => {
+  const logout = () => {
+    localStorage.removeItem("token");
+    sessionStorage.removeItem("token");
+  };
 
-  const token = localStorage.getItem("token") || sessionStorage.getItem("token");
-  return token !== null;
-};
+  const isAuthenticated = (): boolean => {
+    const token =
+      localStorage.getItem("token") || sessionStorage.getItem("token");
+    return token !== null;
+  };
 
   return {
     login,
+    logout,
     isAuthenticated,
   };
 };
